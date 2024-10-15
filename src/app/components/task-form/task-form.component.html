@@ -1,0 +1,74 @@
+<div class="task-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Modifier la Tâche' : 'Ajouter une Nouvelle Tâche' }}</h2>
+    <p>{{ isEditMode ? 'Modifiez les informations de la tâche existante' : 'Remplissez les informations pour créer une nouvelle tâche' }}</p>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+    <div class="form-group">
+      <label for="title">Titre de la tâche *</label>
+      <input 
+        id="title" 
+        type="text" 
+        formControlName="title"
+        placeholder="Entrez le titre de la tâche"
+        [class.error]="title?.invalid && title?.touched"
+      >
+      <div class="error-message" *ngIf="title?.invalid && title?.touched">
+        {{ getErrorMessage(title) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <textarea 
+        id="description" 
+        formControlName="description"
+        placeholder="Décrivez la tâche en détail"
+        rows="4"
+        [class.error]="description?.invalid && description?.touched"
+      ></textarea>
+      <div class="error-message" *ngIf="description?.invalid && description?.touched">
+        {{ getErrorMessage(description) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priorité *</label>
+      <select 
+        id="priority" 
+        formControlName="priority"
+        [class.error]="priority?.invalid && priority?.touched"
+      >
+        <option [ngValue]="priority" *ngFor="let priority of priorities">
+          {{ getPriorityLabel(priority) }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="priority?.invalid && priority?.touched">
+        {{ getErrorMessage(priority) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">Date d'échéance</label>
+      <input 
+        id="dueDate" 
+        type="date" 
+        formControlName="dueDate"
+        [class.error]="dueDate?.invalid && dueDate?.touched"
+      >
+      <div class="error-message" *ngIf="dueDate?.invalid && dueDate?.touched">
+        {{ getErrorMessage(dueDate) }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        Annuler
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="taskForm.invalid">
+        {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</div>
